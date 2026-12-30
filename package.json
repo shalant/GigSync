@@ -16,6 +16,6 @@
 		"workerd@1.20260828.1": true
 	},
 	"dependencies": {
-		"postal-mime": "^3.0.0"
+		"postal-mime": "^4.3.1"
 	}
 }
