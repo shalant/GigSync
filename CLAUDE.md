@@ -103,8 +103,8 @@ message actually arrives and gets parsed correctly.
 
 **Fixed 2026-12-29:** updated `postal-mime` from 3.x to 4.3.1 to close a high-severity Dependabot
 alert (a crafted email could tie up the parser). Verified by type-check, a `wrangler deploy --dry-run`
-build and parsing seven sample messages with both versions (differences were whitespace only). Not yet
-deployed, and not yet retested with a real email.
+build and parsing seven sample messages with both versions (differences were whitespace only). Deployed
+2026-12-29 from `fix/postal-mime-4`; not yet retested with a real email.
 
 **Not yet built:** the confirmation-receipt auto-reply, and an edit/delete workflow (both
 `/extract` and the admin dashboard are currently read/append-only).
