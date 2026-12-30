@@ -5,6 +5,14 @@ calendar has gone stale. Core mechanic: a musician forwards a gig-confirmation e
 dedicated address; Claude extracts structured date/venue/time/address; the client's site
 displays it via an embed. No login, no manual data entry, no middleman to email and pay.
 
+**Paused 2026-12-29:** switched off until there is a customer, so nobody can spend Claude API
+credit. The public address (and preview URLs) is off in `wrangler.jsonc`, and the
+`guacamayo@gigs.haxbyte.com` routing rule is disabled. The code, secret and stored gigs remain.
+To restart: set `workers_dev` and `preview_urls` to `true`, run `npm run deploy`, then run
+`npx wrangler email routing rules update haxbyte.com efcb1f6584b943f085e03bace1bc00fc --enabled=true --match-type literal --match-field to --match-value guacamayo@gigs.haxbyte.com --action-type worker --action-value gigsync-backend`
+(or re-enable the rule in Cloudflare Email Routing). While paused, a rebuild of `guacamayo-band`
+shows its placeholder shows. The status below describes the app as it was before the pause.
+
 **Status:** Deployed and verified live (2026-08-30) at `https://gigsync-backend.doug-rosenberg.workers.dev`
 — real Claude API key (workspace-scoped, see Working conventions), real KV storage, `/extract`
 and `/admin` both confirmed working against Cloudflare's actual infrastructure, not just
@@ -100,6 +108,11 @@ lives in Cloudflare's dashboard config, not in either repo's code. **Still not v
 end-to-end** — no real email has been sent through it yet (DNS was still "Syncing"
 immediately after setup), so the `email()` handler itself remains unproven until a real
 message actually arrives and gets parsed correctly.
+
+**Fixed 2026-12-29:** updated `postal-mime` from 3.x to 4.3.1 to close a high-severity Dependabot
+alert (a crafted email could tie up the parser). Verified by type-check, a `wrangler deploy --dry-run`
+build and parsing seven sample messages with both versions (differences were whitespace only). Deployed
+2026-12-29 from `fix/postal-mime-4`; not yet retested with a real email.
 
 **Not yet built:** the confirmation-receipt auto-reply, and an edit/delete workflow (both
 `/extract` and the admin dashboard are currently read/append-only).
