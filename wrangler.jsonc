@@ -2,6 +2,11 @@
 	"name": "gigsync-backend",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-08-30",
+	// Paused 2026-12-29 so nobody can spend Claude API credit while there is no
+	// customer. To restart: set both to true, run `npm run deploy`, and re-enable
+	// the guacamayo@gigs.haxbyte.com rule in Cloudflare Email Routing.
+	"workers_dev": false,
+	"preview_urls": false,
 	// Create with: npx wrangler kv namespace create GIGS_KV
 	// then paste the returned id below (and add a second entry for
 	// preview_id if you want `wrangler dev --remote` to use a separate namespace).
